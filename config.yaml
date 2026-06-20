@@ -1,0 +1,46 @@
+x_api:
+  bearer_token: "${X_BEARER_TOKEN}"   # set in .env file
+
+openai:
+  api_key: "${OPENAI_API_KEY}"        # set in .env file
+  model: "gpt-4o-mini"               # cheap + fast for batch analysis
+
+search:
+  keywords: ["AI startup", "fintech", "SaaS", "climate tech"]
+  hashtags: ["#hiring", "#wearehiring", "#startup", "#buildinpublic"]
+  location: "India"
+  max_accounts: 100                  # how many startups to collect per run
+
+filters:
+  employee_min: 1
+  employee_max: 50
+  min_followers: 100
+  max_followers: 50000
+  must_have_website: true
+  account_age_max_years: 5           # ignore accounts older than 5 years
+
+hiring:
+  roles:
+    - "Software Engineer"
+    - "Product Manager"
+    - "Data Scientist"
+    - "Backend Engineer"
+    - "Frontend Engineer"
+
+scoring:
+  min_score: 40
+  weights:
+    hiring_signals: 0.35
+    activity: 0.25
+    profile_completeness: 0.20
+    growth_signals: 0.20
+
+rag:
+  embed_model: "text-embedding-3-small"   # OpenAI embedding model
+  top_k: 20                               # how many semantic matches to return
+  similarity_threshold: 0.75
+
+llm:
+  analyze_profiles: true            # use LLM to parse bios
+  nl_filter: true                   # enable natural language filtering in dashboard
+  batch_size: 10                    # profiles to analyze per LLM call

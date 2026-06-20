@@ -1,0 +1,11 @@
+requests
+python-dotenv
+pyyaml
+pandas
+openai
+numpy
+faiss-cpu
+streamlit
+plotly
+rich
+tiktoken
